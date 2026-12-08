@@ -8,7 +8,29 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Sequence
 
-from .settings import settings
+from .settings import settings, REPO_DIR
+
+
+_VERIFIED_RUNTIME_SNAPSHOTS: set[tuple[Path, str]] = set()
+
+
+def _guard_runtime_snapshot(target: Path, *, verify_hash: bool = False) -> None:
+    runtime = REPO_DIR / "data/sqlite/tang_strategy_live_extended.db"
+    if target.absolute() != runtime.absolute() and target.resolve() != runtime.resolve():
+        return
+    manifest = runtime.with_name("snapshot.json")
+    if target.is_symlink() or runtime.is_symlink() or manifest.is_symlink() or not target.is_file() or not manifest.is_file():
+        raise RuntimeError("Pinned database is missing; run scripts/tang_db_release.py fetch from the repository root")
+    identity = (target.resolve(), hashlib.sha256(manifest.read_bytes()).hexdigest())
+    if verify_hash and identity not in _VERIFIED_RUNTIME_SNAPSHOTS:
+        import sys
+        scripts = str(REPO_DIR / "scripts")
+        if scripts not in sys.path:
+            sys.path.insert(0, scripts)
+        from tang_db_release import load_manifest, verify_cache
+        verify_cache(load_manifest(manifest), target)
+        _VERIFIED_RUNTIME_SNAPSHOTS.add(identity)
+
 from .services.db_safety import (
     BAR_COLUMNS,
     DatabaseToken,
@@ -23,7 +45,9 @@ from .services.db_safety import (
 
 
 def connect(db_path: Path | None = None) -> sqlite3.Connection:
-    target = (db_path or settings.db_path).expanduser().resolve()
+    target = (db_path or settings.db_path).expanduser().absolute()
+    _guard_runtime_snapshot(target)
+    target = target.resolve()
     target.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(target)
     conn.row_factory = sqlite3.Row
@@ -32,8 +56,11 @@ def connect(db_path: Path | None = None) -> sqlite3.Connection:
 
 
 def init_db(db_path: Path | None = None) -> None:
-    target = (db_path or settings.db_path).expanduser().resolve()
+    target = (db_path or settings.db_path).expanduser().absolute()
+    _guard_runtime_snapshot(target)
+    target = target.resolve()
     with db_write_lock(target):
+        _guard_runtime_snapshot(target, verify_hash=True)
         with contextlib.closing(connect(target)) as conn, conn:
             _execute_schema(conn, TARGET_SCHEMA)
             _migrate_raw_json_columns(conn)

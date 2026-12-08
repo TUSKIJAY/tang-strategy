@@ -35,6 +35,11 @@ jobs:
         working-directory: backend
         run: pip install -r requirements.txt
 
+      - name: Restore pinned database snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/tang_db_release.py fetch
+
       - name: Export latest static review payloads
         working-directory: backend
         run: PYTHONPATH=. python scripts/export_static_reviews.py --output ../frontend/public/reviews --limit "$TANG_STATIC_REVIEW_LIMIT" --strategy-families "$TANG_STATIC_REVIEW_STRATEGY_FAMILIES"
@@ -59,7 +64,9 @@ jobs:
           python scripts/write-build-provenance.py \
             --output frontend/dist/build-manifest.json \
             --commit-sha "$GITHUB_SHA" \
-            --built-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            --built-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --snapshot-manifest data/sqlite/snapshot.json \
+            --database data/sqlite/tang_strategy_live_extended.db
 
       - name: Prepare Pages artifact
         run: |

@@ -1,0 +1,31 @@
+{
+  "stage": "pre-deployment",
+  "runner_tests": 277,
+  "backend_tests": 99,
+  "snapshot_tests": 22,
+  "governance_tests": 14,
+  "frontend_tests": 77,
+  "static_days": 250,
+  "static_strategies": 9,
+  "source_db_sha256": "fbc4e1ed518ddd59c5c4794a45c676009c7fc374ca54f488d8f29b727e18dd6a",
+  "checks": [
+    {
+      "check": "check-operating-modes.py",
+      "passed": true
+    },
+    {
+      "check": "check-project-harness.py",
+      "passed": true
+    },
+    {
+      "check": "check-startup-doc-budget.py",
+      "passed": true
+    }
+  ],
+  "production_changed": false,
+  "actions_download_verified": false,
+  "discord_republished": false,
+  "cache_failure_matrix": "download failure before HEAD; promotion crash after HEAD; sidecar during download; missing DB with sidecar",
+  "management_import_regression": "two consecutive real imports succeed; fresh process rejects changed baseline",
+  "startup_guard_tests": 7
+}

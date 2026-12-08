@@ -1,0 +1,476 @@
+
+> tang-strategy-frontend@1.0.0 test:trade-records
+> node --test src/features/review/tradeRecords.test.js src/features/review/reviewWorkspace.test.js src/features/review/traderRegistry.test.js src/features/review/scanner.test.js
+
+TAP version 13
+# Subtest: asymmetric inventory normalizes to 46 SPY + 3 QQQ in canonical order
+ok 1 - asymmetric inventory normalizes to 46 SPY + 3 QQQ in canonical order
+  ---
+  duration_ms: 1.381583
+  type: 'test'
+  ...
+# Subtest: dates group by ticker and month without interleaving
+ok 2 - dates group by ticker and month without interleaving
+  ---
+  duration_ms: 0.20525
+  type: 'test'
+  ...
+# Subtest: canonical hash formatting and parsing round-trips SPY/QQQ slugs
+ok 3 - canonical hash formatting and parsing round-trips SPY/QQQ slugs
+  ---
+  duration_ms: 0.197208
+  type: 'test'
+  ...
+# Subtest: default resolution picks SPY newest even though QQQ sorts first
+ok 4 - default resolution picks SPY newest even though QQQ sorts first
+  ---
+  duration_ms: 0.132375
+  type: 'test'
+  ...
+# Subtest: SPY-absent inventory falls back to the first ticker deterministically
+ok 5 - SPY-absent inventory falls back to the first ticker deterministically
+  ---
+  duration_ms: 0.063083
+  type: 'test'
+  ...
+# Subtest: explicit interactive selection and valid static hash both win
+ok 6 - explicit interactive selection and valid static hash both win
+  ---
+  duration_ms: 0.06325
+  type: 'test'
+  ...
+# Subtest: invalid or missing hashes fall back deterministically and report why
+ok 7 - invalid or missing hashes fall back deterministically and report why
+  ---
+  duration_ms: 0.301292
+  type: 'test'
+  ...
+# Subtest: ticker switch keeps the same date only when the target owns it
+ok 8 - ticker switch keeps the same date only when the target owns it
+  ---
+  duration_ms: 0.315292
+  type: 'test'
+  ...
+# Subtest: missing ticker or same ticker never fabricates a transition
+ok 9 - missing ticker or same ticker never fabricates a transition
+  ---
+  duration_ms: 0.284833
+  type: 'test'
+  ...
+# Subtest: explicit day selection reconciles real days and rejects missing ones
+ok 10 - explicit day selection reconciles real days and rejects missing ones
+  ---
+  duration_ms: 0.308791
+  type: 'test'
+  ...
+# Subtest: context tokens and transitions stay internally consistent
+ok 11 - context tokens and transitions stay internally consistent
+  ---
+  duration_ms: 0.225375
+  type: 'test'
+  ...
+# Subtest: fit/overview is owned once by the engine toolbar with accessible labeling
+ok 12 - fit/overview is owned once by the engine toolbar with accessible labeling
+  ---
+  duration_ms: 0.816958
+  type: 'test'
+  ...
+# Subtest: pages render no visible duplicates of engine-generic controls
+ok 13 - pages render no visible duplicates of engine-generic controls
+  ---
+  duration_ms: 0.292208
+  type: 'test'
+  ...
+# Subtest: context panel exposes programmatic tabs, rail, and selected states
+ok 14 - context panel exposes programmatic tabs, rail, and selected states
+  ---
+  duration_ms: 0.077542
+  type: 'test'
+  ...
+# Subtest: shared terminal tokens and all five peer destinations own the application chrome
+ok 15 - shared terminal tokens and all five peer destinations own the application chrome
+  ---
+  duration_ms: 0.387791
+  type: 'test'
+  ...
+# Subtest: static Review consumes shared workspace and trader contracts with one engine control owner
+ok 16 - static Review consumes shared workspace and trader contracts with one engine control owner
+  ---
+  duration_ms: 1.042625
+  type: 'test'
+  ...
+# Subtest: interactive, static, and editor async states expose announcements
+ok 17 - interactive, static, and editor async states expose announcements
+  ---
+  duration_ms: 0.373583
+  type: 'test'
+  ...
+# Subtest: progressive date navigation projects recent and month modes without fabricating dates
+ok 18 - progressive date navigation projects recent and month modes without fabricating dates
+  ---
+  duration_ms: 0.814709
+  type: 'test'
+  ...
+# Subtest: N-Date-asc progressive chip dates strictly ascending (N-Date-asc)
+ok 19 - N-Date-asc progressive chip dates strictly ascending (N-Date-asc)
+  ---
+  duration_ms: 0.174042
+  type: 'test'
+  ...
+# Subtest: N-Date-membership recent set equals newest N; month inventory unchanged (N-Date-membership)
+ok 20 - N-Date-membership recent set equals newest N; month inventory unchanged (N-Date-membership)
+  ---
+  duration_ms: 0.127375
+  type: 'test'
+  ...
+# Subtest: a proven session finalizes a last-bar setup as session-end 0/8 expiry
+ok 21 - a proven session finalizes a last-bar setup as session-end 0/8 expiry
+  ---
+  duration_ms: 2.762917
+  type: 'test'
+  ...
+# Subtest: session-end expiry counts valid processed probes instead of array distance
+ok 22 - session-end expiry counts valid processed probes instead of array distance
+  ---
+  duration_ms: 1.565916
+  type: 'test'
+  ...
+# Subtest: ordinary timeout remains an 8/8 activation-window expiry
+ok 23 - ordinary timeout remains an 8/8 activation-window expiry
+  ---
+  duration_ms: 1.201292
+  type: 'test'
+  ...
+# Subtest: activation before session end is preserved
+ok 24 - activation before session end is preserved
+  ---
+  duration_ms: 0.696334
+  type: 'test'
+  ...
+# Subtest: partial intraday input remains pending
+ok 25 - partial intraday input remains pending
+  ---
+  duration_ms: 1.264709
+  type: 'test'
+  ...
+# Subtest: a gapped input remains pending even when its final timestamp is 15:59
+ok 26 - a gapped input remains pending even when its final timestamp is 15:59
+  ---
+  duration_ms: 1.173542
+  type: 'test'
+  ...
+# Subtest: a missing required MA10 slope input keeps the setup pending
+ok 27 - a missing required MA10 slope input keeps the setup pending
+  ---
+  duration_ms: 1.299708
+  type: 'test'
+  ...
+# Subtest: invalid OHLC in the activation window cannot create a shortened ordinary timeout
+ok 28 - invalid OHLC in the activation window cannot create a shortened ordinary timeout
+  ---
+  duration_ms: 2.155625
+  type: 'test'
+  ...
+# Subtest: reload defaults select all active traders without persisted filter state
+ok 29 - reload defaults select all active traders without persisted filter state
+  ---
+  duration_ms: 1.557208
+  type: 'test'
+  ...
+# Subtest: admin workspace pins capability labels, no raw JSON, and form editor gate
+ok 30 - admin workspace pins capability labels, no raw JSON, and form editor gate
+  ---
+  duration_ms: 1.364958
+  type: 'test'
+  ...
+# Subtest: only admin role can enable frozen-contract editors
+ok 31 - only admin role can enable frozen-contract editors
+  ---
+  duration_ms: 0.106375
+  type: 'test'
+  ...
+# Subtest: asymmetric ticker history controls date availability and preserves hash routes
+ok 32 - asymmetric ticker history controls date availability and preserves hash routes
+  ---
+  duration_ms: 0.127084
+  type: 'test'
+  ...
+# Subtest: multi-select, status, review filter at group level without focus override
+ok 33 - multi-select, status, review filter at group level without focus override
+  ---
+  duration_ms: 0.160375
+  type: 'test'
+  ...
+# Subtest: group-first statistics never blend reported and calculated series
+ok 34 - group-first statistics never blend reported and calculated series
+  ---
+  duration_ms: 0.1615
+  type: 'test'
+  ...
+# Subtest: marker color is direction-owned while CALL and PUT shapes stay independent
+ok 35 - marker color is direction-owned while CALL and PUT shapes stay independent
+  ---
+  duration_ms: 0.310875
+  type: 'test'
+  ...
+# Subtest: N-Action-map exact schema map and fail-closed omit (N-Action-map)
+ok 36 - N-Action-map exact schema map and fail-closed omit (N-Action-map)
+  ---
+  duration_ms: 0.222375
+  type: 'test'
+  ...
+# Subtest: N-Marker-label display_name + BUY/SELL on label and title (N-Marker-label)
+ok 37 - N-Marker-label display_name + BUY/SELL on label and title (N-Marker-label)
+  ---
+  duration_ms: 0.500625
+  type: 'test'
+  ...
+# Subtest: N-Qty-derive completeness-gated close derivation (N-Qty-derive)
+ok 38 - N-Qty-derive completeness-gated close derivation (N-Qty-derive)
+  ---
+  duration_ms: 0.415542
+  type: 'test'
+  ...
+# Subtest: N-Marker-qty same-side same-bar *QTY with completeness (N-Marker-qty)
+ok 39 - N-Marker-qty same-side same-bar *QTY with completeness (N-Marker-qty)
+  ---
+  duration_ms: 0.227875
+  type: 'test'
+  ...
+# Subtest: N-Timeline-qty derived close qty on complete safe chains only (N-Timeline-qty)
+ok 40 - N-Timeline-qty derived close qty on complete safe chains only (N-Timeline-qty)
+  ---
+  duration_ms: 4.715209
+  type: 'test'
+  ...
+# Subtest: N-Card-time-range pure cross-leg chronology (N-Card-time-range)
+ok 41 - N-Card-time-range pure cross-leg chronology (N-Card-time-range)
+  ---
+  duration_ms: 0.175333
+  type: 'test'
+  ...
+# Subtest: N-Card-source reading path drops outcome/fees and uses card meta (N-Card-source)
+ok 42 - N-Card-source reading path drops outcome/fees and uses card meta (N-Card-source)
+  ---
+  duration_ms: 0.133583
+  type: 'test'
+  ...
+# Subtest: kline renderer exposes only normalized trade color and shape hooks
+ok 43 - kline renderer exposes only normalized trade color and shape hooks
+  ---
+  duration_ms: 0.264083
+  type: 'test'
+  ...
+# Subtest: JSON and three CSV downloads reconcile group, leg, and event keys
+ok 44 - JSON and three CSV downloads reconcile group, leg, and event keys
+  ---
+  duration_ms: 0.966583
+  type: 'test'
+  ...
+# Subtest: downloads fail closed on private or raw evidence fields
+ok 45 - downloads fail closed on private or raw evidence fields
+  ---
+  duration_ms: 0.244917
+  type: 'test'
+  ...
+# Subtest: downloads synchronize current filters, groups, contexts, counts, and selection metadata
+ok 46 - downloads synchronize current filters, groups, contexts, counts, and selection metadata
+  ---
+  duration_ms: 0.268875
+  type: 'test'
+  ...
+# Subtest: availability derives only traders with displayable groups in registry order
+ok 47 - availability derives only traders with displayable groups in registry order
+  ---
+  duration_ms: 0.108583
+  type: 'test'
+  ...
+# Subtest: pending-only and empty days expose no visible trader option
+ok 48 - pending-only and empty days expose no visible trader option
+  ---
+  duration_ms: 0.046417
+  type: 'test'
+  ...
+# Subtest: selection reconciliation honors context change and intentional empty without focus
+ok 49 - selection reconciliation honors context change and intentional empty without focus
+  ---
+  duration_ms: 0.144625
+  type: 'test'
+  ...
+# Subtest: Review and Static assemble derive contextChanged from ticker/date only
+ok 50 - Review and Static assemble derive contextChanged from ticker/date only
+  ---
+  duration_ms: 0.198166
+  type: 'test'
+  ...
+# Subtest: filter ticker/date may only mirror the resolved workspace context
+ok 51 - filter ticker/date may only mirror the resolved workspace context
+  ---
+  duration_ms: 0.049041
+  type: 'test'
+  ...
+# Subtest: reconciled filters drive markers, lists, and exports from one resolved object
+ok 52 - reconciled filters drive markers, lists, and exports from one resolved object
+  ---
+  duration_ms: 0.090333
+  type: 'test'
+  ...
+# Subtest: trader filter component pins B chips, availability, and no focus override
+ok 53 - trader filter component pins B chips, availability, and no focus override
+  ---
+  duration_ms: 0.316584
+  type: 'test'
+  ...
+# Subtest: production sources enforce short Download control without long copy (N-Download-source)
+ok 54 - production sources enforce short Download control without long copy (N-Download-source)
+  ---
+  duration_ms: 0.242542
+  type: 'test'
+  ...
+# Subtest: new group factory pins every schema-required field with a stable next id
+ok 55 - new group factory pins every schema-required field with a stable next id
+  ---
+  duration_ms: 0.254875
+  type: 'test'
+  ...
+# Subtest: full-day merge preserves every untouched group, leg, event, and context
+ok 56 - full-day merge preserves every untouched group, leg, event, and context
+  ---
+  duration_ms: 0.264
+  type: 'test'
+  ...
+# Subtest: preservation diff fails closed on any out-of-scope change
+ok 57 - preservation diff fails closed on any out-of-scope change
+  ---
+  duration_ms: 0.15525
+  type: 'test'
+  ...
+# Subtest: group form validation flags contract violations with field paths
+ok 58 - group form validation flags contract violations with field paths
+  ---
+  duration_ms: 0.372167
+  type: 'test'
+  ...
+# Subtest: occurred-at edits atomically reconcile timestamp completeness and provenance
+ok 59 - occurred-at edits atomically reconcile timestamp completeness and provenance
+  ---
+  duration_ms: 0.047
+  type: 'test'
+  ...
+# Subtest: no live focusedTraderId or shared registry-hue chip/card binding remains
+ok 60 - no live focusedTraderId or shared registry-hue chip/card binding remains
+  ---
+  duration_ms: 0.388583
+  type: 'test'
+  ...
+# Subtest: N-Eligibility-removed-source tools strip has no Eligibility chrome
+ok 61 - N-Eligibility-removed-source tools strip has no Eligibility chrome
+  ---
+  duration_ms: 0.149542
+  type: 'test'
+  ...
+# Subtest: N-Eligibility-default canonicalize forces display-only for list/availability/export
+ok 62 - N-Eligibility-default canonicalize forces display-only for list/availability/export
+  ---
+  duration_ms: 0.145291
+  type: 'test'
+  ...
+# Subtest: N-Group-span min/max bar indices over complete events (N-Group-span)
+ok 63 - N-Group-span min/max bar indices over complete events (N-Group-span)
+  ---
+  duration_ms: 0.133209
+  type: 'test'
+  ...
+# Subtest: N-Card-meta span + N pts equals complete-timed count (N-Card-meta)
+ok 64 - N-Card-meta span + N pts equals complete-timed count (N-Card-meta)
+  ---
+  duration_ms: 0.125
+  type: 'test'
+  ...
+# Subtest: N-Timeline-source compact BUY/SELL/PART rows without fees (N-Timeline-source)
+ok 65 - N-Timeline-source compact BUY/SELL/PART rows without fees (N-Timeline-source)
+  ---
+  duration_ms: 0.098334
+  type: 'test'
+  ...
+# Subtest: N-Event-focus single-bar payload distinct from group span (N-Event-focus)
+ok 66 - N-Event-focus single-bar payload distinct from group span (N-Event-focus)
+  ---
+  duration_ms: 0.207208
+  type: 'test'
+  ...
+# Subtest: N-Highlight-source trade group/event select never paints a selection band (N-Highlight-source)
+ok 67 - N-Highlight-source trade group/event select never paints a selection band (N-Highlight-source)
+  ---
+  duration_ms: 0.214542
+  type: 'test'
+  ...
+# Subtest: N-Sidebar-source Review/Static mid-stack spacing, captions, and Download disposition (N-Sidebar-source)
+ok 68 - N-Sidebar-source Review/Static mid-stack spacing, captions, and Download disposition (N-Sidebar-source)
+  ---
+  duration_ms: 0.382375
+  type: 'test'
+  ...
+# Subtest: N-Span-oracle frozen fixture indices for B carriers (N-Span-oracle)
+ok 69 - N-Span-oracle frozen fixture indices for B carriers (N-Span-oracle)
+  ---
+  duration_ms: 0.220208
+  type: 'test'
+  ...
+# Subtest: N-Data-rail-source host class data-market-days-rail scoped density (N-Data-rail-source)
+ok 70 - N-Data-rail-source host class data-market-days-rail scoped density (N-Data-rail-source)
+  ---
+  duration_ms: 0.240208
+  type: 'test'
+  ...
+# Subtest: new draft defaults only active and the next free multiple of ten
+ok 71 - new draft defaults only active and the next free multiple of ten
+  ---
+  duration_ms: 0.545792
+  type: 'test'
+  ...
+# Subtest: exact trader slug accepts 2 and 64 characters and rejects every frozen boundary
+ok 72 - exact trader slug accepts 2 and 64 characters and rejects every frozen boundary
+  ---
+  duration_ms: 0.280708
+  type: 'test'
+  ...
+# Subtest: color requires a literal hash and six hex digits without rewriting
+ok 73 - color requires a literal hash and six hex digits without rewriting
+  ---
+  duration_ms: 0.3035
+  type: 'test'
+  ...
+# Subtest: normalization trims only surrounding whitespace and never lowercases identity
+ok 74 - normalization trims only surrounding whitespace and never lowercases identity
+  ---
+  duration_ms: 0.09875
+  type: 'test'
+  ...
+# Subtest: blank name and duplicate id, color, or order fail at the owning field
+ok 75 - blank name and duplicate id, color, or order fail at the owning field
+  ---
+  duration_ms: 0.22375
+  type: 'test'
+  ...
+# Subtest: append preserves the complete registry and removal affects only the unsaved row
+ok 76 - append preserves the complete registry and removal affects only the unsaved row
+  ---
+  duration_ms: 0.252209
+  type: 'test'
+  ...
+# Subtest: JSON detail and raw server paths associate only real rendered controls
+ok 77 - JSON detail and raw server paths associate only real rendered controls
+  ---
+  duration_ms: 0.537625
+  type: 'test'
+  ...
+1..77
+# tests 77
+# suites 0
+# pass 77
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 70.319959

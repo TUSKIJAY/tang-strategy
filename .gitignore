@@ -55,3 +55,6 @@ ONLINE_REVIEW_OPTIMIZATION.md
 # Local IB publish automation (personal scaffolding, see docs/daily-publish-runbook.md)
 backend/scripts/fetch_ib_live_extended.py
 scripts/publish_spy_review.ps1
+
+# Runtime cache restored from the Git-pinned GitHub Release.
+/data/sqlite/tang_strategy_live_extended.db

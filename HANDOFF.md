@@ -5,17 +5,17 @@ This file is the latest resume point only. History belongs in `PROGRESS.md`, and
 ## Current Snapshot
 
 <!-- operating-modes-state:start -->
-- Current plan: `none`
-- Lifecycle status: `None`
-- Current phase: `none`
-- Phase state: `none`
-- Next gate: `none`
+- Current plan: `2026-12-08-tang-strategy-release-snapshot-production-plan`
+- Lifecycle status: `Active`
+- Current phase: `phase-1`
+- Phase state: `in-progress`
+- Next gate: `production-acceptance`
 <!-- operating-modes-state:end -->
 
 - Last updated: 2026-12-08
-- Branch: `codex/tang-release-snapshot-trial`, isolated from remote baseline `7521714`.
-- Ready: [Releases 数据库快照试验](./docs/exec-plans/completed/2026-12-08-tang-strategy-release-snapshot-trial-plan.md) 已完成真实草稿往返、本地静态构建及独立实施评审；验收仅覆盖试验，生产迁移另行授权。
-- Production: 12 月 7 日事务仍停在本地提交 `42d078e`，circuit open；没有执行生产切换或补发。
+- Branch: `codex/tang-release-snapshot-production`, isolated from remote baseline `7521714`.
+- Ready: 正式迁移方案 v2 已获独立设计 approve/high，用户已授权接入与补发；实现及故障测试、独立实施评审 accept/high 已通过；正式快照已回验，下一步为 A/B 部署和补发。
+- Production: 12 月 7 日事务仍停在本地提交 `42d078e`，circuit open；原文和 DB 已备份，cron 暂停；正在执行生产切换和补发。
 
 ## Open Threads
 

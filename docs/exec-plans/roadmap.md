@@ -56,3 +56,5 @@ None.
 - [Tang Strategy Terminal UI Fusion And Trader Registry](./completed/2026-07-20-tang-strategy-terminal-ui-fusion-and-trader-registry-plan.md) — Completed; canonical details: [completed index](./completed/index.md)
 
 - [Releases 数据库快照试验](./completed/2026-12-08-tang-strategy-release-snapshot-trial-plan.md) — Completed（仅试验）；草稿附件真实往返与本地构建通过，生产切换另行授权。
+
+- [Releases 正式接入与 12 月 7 日补发](./active/2026-12-08-tang-strategy-release-snapshot-production-plan.md) — Active, implementation-review.

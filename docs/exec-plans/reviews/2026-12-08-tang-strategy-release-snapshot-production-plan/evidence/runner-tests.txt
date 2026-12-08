@@ -1,0 +1,10 @@
+..........................................................................................<hosted-capture>:111: SyntaxWarning: invalid escape sequence '\s'
+<hosted-capture>:111: SyntaxWarning: invalid escape sequence '\s'
+..........................................................................................{"delay_seconds": 60, "failed_attempt": 1, "failure_code": "pair_fetch_transient", "next_attempt": 2, "run_id": "production-test-1", "schema_version": 1, "state": "retrying_pair_fetch", "trade_date": "2099-07-30"}
+{"delay_seconds": 180, "failed_attempt": 2, "failure_code": "pair_fetch_transient", "next_attempt": 3, "run_id": "production-test-1", "schema_version": 1, "state": "retrying_pair_fetch", "trade_date": "2099-07-30"}
+..{"delay_seconds": 60, "failed_attempt": 1, "failure_code": "pair_fetch_transient", "next_attempt": 2, "run_id": "production-test-1", "schema_version": 1, "state": "retrying_pair_fetch", "trade_date": "2099-07-30"}
+...............................................................................................
+----------------------------------------------------------------------
+Ran 277 tests in 12.785s
+
+OK

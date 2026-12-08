@@ -3,12 +3,14 @@
 ## Current Status
 
 <!-- operating-modes-state:start -->
-- Current plan: `none`
-- Lifecycle status: `None`
-- Current phase: `none`
-- Phase state: `none`
-- Next gate: `none`
+- Current plan: `2026-12-08-tang-strategy-release-snapshot-production-plan`
+- Lifecycle status: `Active`
+- Current phase: `phase-1`
+- Phase state: `in-progress`
+- Next gate: `production-acceptance`
 <!-- operating-modes-state:end -->
+
+2026-12-08: [Releases 正式接入与补发](./docs/exec-plans/active/2026-12-08-tang-strategy-release-snapshot-production-plan.md) **Active**；设计 v2 approve/high，实现及独立评审通过，正式快照已回验；正在执行 A/B 部署和生产补发。
 
 Maintenance rule: when a plan closes, its per-step lifecycle entries move to `docs/progress-archive/` and only the final disposition summary stays here; when this file exceeds 10 body entries, archive the oldest closed entries before appending. Rules and index: [`docs/progress-archive/index.md`](./docs/progress-archive/index.md).
 
@@ -29,7 +31,5 @@ Maintenance rule: when a plan closes, its per-step lifecycle entries move to `do
 2026-07-23: `scripts/verify.py` is now the single cross-platform verification entry point: it executes `verification_commands` from `.harness/config.json` through bash (macOS native; Git Bash on Windows) with `--list` / `--only` / `--verbose`, and that array is now the only command list — `INSTRUCTIONS.md` §Repository Checks and `HANDOFF.md` §Verification Baseline collapsed to pointers, `AGENTS.md` gained one battery line. The three lists had already drifted (`test:trade-records` and the static build existed only in config; `check-operating-modes` and `git diff --check` only in docs) — both missing commands were added to config, and `scripts/verify.py` joined the governed harness file set. A Makefile was evaluated and rejected: `make` is absent on the Windows workstation and a Makefile would be a second command list. Startup-doc warning budgets tightened (`AGENTS.md` 24.5KB → 16KB, `INSTRUCTIONS.md` 30.7KB → 12KB) so policy rule-creep is flagged early. First full battery run: **10/11 PASS**; the backend-suite failure is pre-existing (3 failures + 1 error of 78, three test files). Three failures are pinned-snapshot drift: `test_trade_migration.py` pins the 2026-07-19 cutover state (22 content days / 33 groups / 46 events / 5 note contexts + an all-content SHA-256) and `test_db_safety.py` pins `market_days == 49` (SPY-only era), but the 2026-07-22 daily publishes (`2888c65`, `0250c16`) grew content to 24 days / 36 groups / 54 events / 6 contexts and the QQQ pair contract doubled the DB to 49+49=98 days — the publish runbook never updates these pins and no post-07-20 closeout ran the backend suite. The error is Windows-only: `test_trade_records.py` backup-cleanup-failure test leaves a SQLite handle open, so `TemporaryDirectory` cleanup hits WinError 32. Recorded as adjacent issues, not fixed here. Docs/tooling only; no product behavior, data, DB, plan lifecycle, publication, or remote change.
 
 2026-07-23: The `PROGRESS.md` / `HANDOFF.md` role boundary is now machine-enforced instead of convention-only. `HANDOFF.md` had grown a `## Latest Completed Work` history section (10 dated bullets + 1 undated) duplicating `PROGRESS.md`, and it was already an incomplete copy — 6 of that day's 9 entries were missing — so the section was deleted, not synced; every fact in it survives in `PROGRESS.md`, `docs/progress-archive/`, or the completed-plan records (the undated `5f36d29a` line is carried by `docs/exec-plans/completed/2026-07-21-…-sidebar-spacing-…-plan.md:18` and the 2026-07-21 archive). Two checks now hold the boundary: `check-operating-modes.py` rejects any `- <YYYY-MM-DD>: ` line in `HANDOFF.md` (hard error, two unit tests, including one proving `- Last updated: <date>` does not trip it), and `check-startup-doc-budget.py` counts `PROGRESS.md` body entries directly against the ">10" archive trigger instead of using the 12,288-byte proxy its own comment admitted was a stand-in. `HANDOFF.md` byte warning retuned 38,400 → 4,096: at 4,038 bytes it had 9.5× headroom and could never fire before HANDOFF became a second `PROGRESS.md`. Rule stated once in `docs/operating-modes.md` §6; `AGENTS.md`/`INSTRUCTIONS.md` already state the split and were left alone. Known limit, recorded not fixed: the rule is a shape heuristic — undated history prose still passes, so structure (no duplicate section) does the work and the check is the ratchet. Docs/tooling only; no product behavior, data, DB, plan lifecycle, publication, or remote change.
-
-2026-07-23: Six closed 2026-07-23 governance/documentation entries migrated verbatim to [`docs/progress-archive/2026-07-23-governance-and-docs-housekeeping.md`](./docs/progress-archive/2026-07-23-governance-and-docs-housekeeping.md) under Archive Trigger 2 — the file stood at exactly 10 body entries, so the trigger had to clear before appending. Migrated: `PROGRESS.md` history migration, repository-wide documentation audit, receipt path normalization, `output/` retention governance, OPT mock containment, OPT batch folder renumbering. Retained here: `scripts/verify.py` and the backend-suite restoration, because both carry recorded adjacent issues. Docs-only; no source, data, DB, plan lifecycle, publication, or remote change.
 
 Older lifecycle history (per-step records of closed plans and earlier completed plans): [`docs/progress-archive/index.md`](./docs/progress-archive/index.md).

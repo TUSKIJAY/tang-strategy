@@ -82,7 +82,7 @@ GitHub integration:
 - Keep `.env` values private.
 - Use admin token only for import endpoints.
 - Do not commit provider credentials or generated historical artifacts.
-- The tracked SQLite DB is the runtime and Pages input. Rebuild must remain candidate-first and fail closed; the daily/default path must never use `--allow-date-loss`.
+- The pinned SQLite snapshot is the runtime and Pages input. Rebuild must remain candidate-first and fail closed; the daily/default path must never use `--allow-date-loss`.
 
 ## Daily publish playbook (one-sentence trigger)
 
@@ -117,8 +117,8 @@ PYTHONPATH=. python scripts/export_static_reviews.py --output ../frontend/public
 cd ../frontend && VITE_STATIC_REVIEWS=true npm run build:static-reviews
 rm -rf public/reviews dist && cd ..
 
-# 5. Commit the DB plus normalized trader/day JSON if created/changed, then push.
-git add data/sqlite/tang_strategy_live_extended.db
+# 5. Publish/verify the accepted DB snapshot as documented in docs/database-snapshots.md, then commit its manifest and any changed normalized content.
+git add data/sqlite/snapshot.json
 git add content/traders/index.json content/trades/<YYYY-MM-DD>.json  # only if changed
 git commit -m "feat: publish SPY/QQQ <YYYY-MM-DD> review"
 git push origin main
@@ -128,4 +128,4 @@ gh run list --repo TUSKIJAY/tang-strategy --workflow "Publish static reviews" --
 gh run watch <run-id> --repo TUSKIJAY/tang-strategy --exit-status
 ```
 
-Pre-flight assumptions: install the pinned TV runtime from `backend/requirements-tv.txt` when needed. The pair orchestrator uses the actual NYSE calendar, including scheduled early closes, and writes neither ticker unless both hard gates and the single candidate pass. If TV fails after retries or a hard quality gate fails, report the failed ticker/gate, ask the user to start IB Gateway on live port 4002, wait for HMDS `2106`, and rerun the complete pair with `--provider ibkr`. Do not bypass the pair step; Pages reads the committed DB, not gitignored seed JSON.
+Pre-flight assumptions: install the pinned TV runtime from `backend/requirements-tv.txt` when needed. The pair orchestrator uses the actual NYSE calendar, including scheduled early closes, and writes neither ticker unless both hard gates and the single candidate pass. If TV fails after retries or a hard quality gate fails, report the failed ticker/gate, ask the user to start IB Gateway on live port 4002, wait for HMDS `2106`, and rerun the complete pair with `--provider ibkr`. Do not bypass the pair step; Pages restores the Git-pinned Release snapshot; seed JSON remains import input.

@@ -10,7 +10,7 @@ The published route remains `https://tuskijay.github.io/tang-strategy/#<ticker>-
 
 - A daily trigger in `AGENTS.md`, or an equivalent explicit publish instruction, opens pending publication authority. It does not waive local gates.
 - Resolve the date from the actual NYSE calendar and current ET. Include scheduled early closes; weekday-only logic is forbidden.
-- Capture `git status --short --branch`, HEAD, and the tracked DB SHA-256 before the run.
+- Capture `git status --short --branch`, HEAD, and the runtime DB SHA-256 before the run.
 - Preserve unrelated changes. Commit only the authorized DB and applicable canonical trader/day JSON.
 - Install `backend/requirements-tv.txt` in the selected pinned Python environment.
 - Do not check, open, or request IB Gateway before the TradingView pair attempt.
@@ -53,7 +53,7 @@ PYTHONPATH=. python scripts/update_spy_qqq_market_day.py <YYYY-MM-DD> --provider
 
 The orchestrator:
 
-1. snapshots Git and the tracked DB;
+1. snapshots Git and the runtime DB;
 2. invokes the pinned one-symbol TV adapter with import disabled for `AMEX:SPY` and `NASDAQ:QQQ` into a unique temporary directory;
 3. validates both payloads and the same date/session/provider contract;
 4. copies the live DB to one candidate, imports both datasets, refreshes the canonical trade projection, and preserves grandfathered days;
@@ -139,16 +139,16 @@ Stop at `local_accepted` if publication authority is absent or any mandatory che
 
 ## 5. Authorized Commit And Push
 
-Only after every local gate passes and publish authority exists:
+Only after every local gate passes and publish authority exists: publish and verify the accepted database with the [snapshot helper](database-snapshots.md), then stage the returned manifest. The automated publisher performs this at `snapshot_ready`; it preserves the DB byte hash and original publish-unit identity.
 
 ```bash
-git add data/sqlite/tang_strategy_live_extended.db
+git add data/sqlite/snapshot.json
 git add content/traders/index.json content/trades/<YYYY-MM-DD>.json  # only if changed
 git commit -m "feat: publish SPY/QQQ <YYYY-MM-DD> review"
 git push origin main
 ```
 
-Accepted seed JSON is gitignored. The committed SQLite DB is the interactive and Pages runtime input. Code, workflow, plan, or unrelated files need their own explicit scope.
+Accepted seed JSON is gitignored. The Git-pinned Release snapshot is the interactive and Pages runtime input. Code, workflow, plan, or unrelated files need their own explicit scope.
 
 ## 6. Pages And Hosted Verification
 

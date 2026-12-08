@@ -6,7 +6,7 @@ Keep coding-agent work restartable, scope-bounded, and verifiable while preservi
 
 ## Project Type
 
-FastAPI backend and React/Vite frontend workspace with a tracked SQLite-backed market-review runtime and a static GitHub Pages export mode.
+FastAPI backend and React/Vite frontend workspace with a Release snapshot-backed SQLite market-review runtime and a static GitHub Pages export mode.
 
 ## Harness Profile
 
@@ -33,7 +33,8 @@ Each user-authorized mutating lifecycle step becomes durable in one task-scoped 
 - `strategies/json/`, `strategies/STRATEGY.md` — strategy definitions and canonical signal-intent documentation.
 - `content/` — teaching/rule/case assets plus canonical multi-trader SPY/QQQ records and schemas.
 - `data/seed/market-data/live_extended/` — the only accepted market-day seed shape; daily files remain gitignored.
-- `data/sqlite/tang_strategy_live_extended.db` — tracked interactive runtime and Pages export input.
+- `data/sqlite/snapshot.json` — Git-pinned Release/asset identity, lengths and SHA-256 values.
+- `data/sqlite/tang_strategy_live_extended.db` — ignored interactive runtime and Pages export input, restored from `data/sqlite/snapshot.json`.
 - `docs/roadmap.md` — product/module roadmap.
 - `docs/exec-plans/` — governed proposed/active/completed/review lifecycle and evidence.
 - `docs/decisions/` — durable decisions; no automatic implementation authority.
@@ -50,7 +51,7 @@ Generated review JSON belongs in `frontend/public/reviews`, the Vite build belon
 
 - Interactive mode authenticates through `POST /api/auth/login`, uses readonly/admin bearer roles, lists `/api/market-days` and `/api/strategies`, and assembles a review through `/api/reviews/assemble?market_day_id=<id>&strategy_id=<id>`.
 - Pages mode runs `export_static_reviews.py`, writes temporary JSON under `frontend/public/reviews`, builds `StaticReviewsApp` into `frontend/dist`, and force-pushes the build to `gh-pages` only from the authorized publisher workflow.
-- Tracked SQLite remains the runtime and Pages data source. This project is not migrating to LFS, release artifacts, or a fully tracked seed history in the current plan.
+- SQLite remains the runtime and Pages data source. Git tracks `data/sqlite/snapshot.json`; the full database is a verified GitHub Release asset restored to its ignored runtime path. See `docs/database-snapshots.md`.
 - Rebuild is candidate-first. Empty/invalid input, semantic mismatch, integrity failure, market-day shrink, strategy/teaching shrink, or live DB drift must reject promotion and leave the current DB unchanged.
 - `--allow-date-loss` is a supervised manual override for intentional market-day shrink only. Daily publication and default automation must never use it.
 - Daily data acquisition uses the atomic SPY/QQQ pair orchestrator with TradingView first. Do not preflight or request IB Gateway until TV retries are exhausted or a named hard gate fails. A newly accepted date never mixes providers or accepts only one ticker.
@@ -76,7 +77,7 @@ Run the canonical protected page-acceptance service from the repository root:
 ./scripts/start-local-acceptance.sh
 ```
 
-The script resolves the repository root independently of the caller's current directory, creates a consistent SQLite backup under `/tmp`, and starts the backend with `PYTHONPATH=backend`, `TANG_DB_PATH=<temporary-db>`, and `backend/.venv/bin/uvicorn`. It starts the frontend through `npm --prefix frontend run dev -- --host 127.0.0.1`. Defaults are backend port `8000` and frontend port `5173`; set `TANG_ACCEPTANCE_BACKEND_PORT` and `TANG_ACCEPTANCE_FRONTEND_PORT` to use other free ports. Occupied ports cause a fail-closed exit and no existing process is stopped. Ctrl-C stops only the process groups created by the script, verifies the tracked DB hash, and removes the temporary directory.
+The script resolves the repository root independently of the caller's current directory, creates a consistent SQLite backup under `/tmp`, and starts the backend with `PYTHONPATH=backend`, `TANG_DB_PATH=<temporary-db>`, and `backend/.venv/bin/uvicorn`. It starts the frontend through `npm --prefix frontend run dev -- --host 127.0.0.1`. Defaults are backend port `8000` and frontend port `5173`; set `TANG_ACCEPTANCE_BACKEND_PORT` and `TANG_ACCEPTANCE_FRONTEND_PORT` to use other free ports. Occupied ports cause a fail-closed exit and no existing process is stopped. Ctrl-C stops only the process groups created by the script, verifies the runtime DB hash, and removes the temporary directory.
 
 ### Repository Checks
 

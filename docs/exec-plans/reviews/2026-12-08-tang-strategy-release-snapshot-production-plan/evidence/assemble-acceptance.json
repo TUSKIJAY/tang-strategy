@@ -1,0 +1,58 @@
+[
+  {
+    "ticker": "SPY",
+    "date": "2026-07-17",
+    "runtime_counts": {
+      "bars_1m": 868,
+      "bars_5m": 192,
+      "trade_groups": 1
+    },
+    "static_counts": {
+      "bars_1m": 868,
+      "bars_5m": 192,
+      "trade_groups": 1
+    }
+  },
+  {
+    "ticker": "QQQ",
+    "date": "2026-07-17",
+    "runtime_counts": {
+      "bars_1m": 960,
+      "bars_5m": 192,
+      "trade_groups": 2
+    },
+    "static_counts": {
+      "bars_1m": 960,
+      "bars_5m": 192,
+      "trade_groups": 2
+    }
+  },
+  {
+    "ticker": "SPY",
+    "date": "2026-12-07",
+    "runtime_counts": {
+      "bars_1m": 851,
+      "bars_5m": 191,
+      "trade_groups": 0
+    },
+    "static_counts": {
+      "bars_1m": 851,
+      "bars_5m": 191,
+      "trade_groups": 0
+    }
+  },
+  {
+    "ticker": "QQQ",
+    "date": "2026-12-07",
+    "runtime_counts": {
+      "bars_1m": 944,
+      "bars_5m": 192,
+      "trade_groups": 0
+    },
+    "static_counts": {
+      "bars_1m": 944,
+      "bars_5m": 192,
+      "trade_groups": 0
+    }
+  }
+]

@@ -99,7 +99,7 @@ flowchart LR
 
 ## 本地运行
 
-最快的方式是启动完整 Docker 环境：
+首次检出先按 [数据库快照说明](docs/database-snapshots.md) 下载并校验数据库，然后启动完整 Docker 环境：
 
 ```bash
 cp .env.example .env

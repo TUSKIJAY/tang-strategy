@@ -1,0 +1,19 @@
+.................................................................../Users/neowang/.codex/worktrees/tang-release-snapshot-production/tang-strategy/backend/app/main.py:59: DeprecationWarning:
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+  @app.on_event("startup")
+/Users/neowang/Code/tang-strategy-github/backend/.venv/lib/python3.13/site-packages/fastapi/applications.py:4495: DeprecationWarning:
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+  return self.router.on_event(event_type)
+................................
+----------------------------------------------------------------------
+Ran 99 tests in 55.863s
+
+OK

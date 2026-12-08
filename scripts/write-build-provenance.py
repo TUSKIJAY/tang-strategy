@@ -55,8 +55,19 @@ def main() -> int:
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--commit-sha", required=True)
     parser.add_argument("--built-at", required=True)
+    parser.add_argument("--snapshot-manifest", type=Path)
+    parser.add_argument("--database", type=Path)
     args = parser.parse_args()
-    write_manifest(args.output, build_manifest(args.commit_sha, args.built_at))
+    manifest = build_manifest(args.commit_sha, args.built_at)
+    if args.snapshot_manifest is not None or args.database is not None:
+        if args.snapshot_manifest is None or args.database is None:
+            parser.error("snapshot manifest and database must be supplied together")
+        from tang_db_release import load_manifest, verify_cache, storage
+        snapshot = load_manifest(args.snapshot_manifest)
+        verify_cache(snapshot, args.database)
+        manifest.update(schema_version=2, db_sha256=snapshot["db_sha256"],
+                        snapshot_sha256=storage.sha256(args.snapshot_manifest))
+    write_manifest(args.output, manifest)
     return 0
 
 

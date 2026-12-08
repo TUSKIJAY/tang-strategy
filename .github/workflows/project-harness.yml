@@ -32,6 +32,9 @@ jobs:
       - name: Test operating modes fixtures
         run: python3 -m unittest scripts.tests.test_operating_modes
 
+      - name: Test database snapshot contracts
+        run: python -m unittest scripts.tests.test_db_snapshot scripts.tests.test_db_release
+
       - name: Check local acceptance launcher syntax
         run: bash -n scripts/start-local-acceptance.sh
 
@@ -59,6 +62,12 @@ jobs:
 
       - name: Install pinned backend and TradingView dependencies
         run: python -m pip install -r requirements-tv.txt
+
+      - name: Restore pinned database snapshot
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/tang_db_release.py fetch
 
       - name: Run backend unit tests
         env:
