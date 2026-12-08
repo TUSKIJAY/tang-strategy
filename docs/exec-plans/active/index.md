@@ -4,4 +4,4 @@ User-approved plans belong here. A reviewed plan cites its matching approval; a 
 
 | Plan | Current phase | Evidence | Next gate |
 | --- | --- | --- | --- |
-| None | none | — | none |
+| [Releases 数据库快照试验](./2026-12-08-tang-strategy-release-snapshot-trial-plan.md) | phase-1 | review-001 approve + user instruction | implementation-review |

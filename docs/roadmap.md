@@ -48,3 +48,7 @@ This file owns product/module direction. Execution-plan state belongs in [`exec-
 5. Evaluate a long-term tracked-DB growth strategy through a separate governed plan.
 
 Items 3-5 are direction only. Their implementation requires an independently reviewed and explicitly activated exec plan.
+
+## Releases 数据库快照试验
+
+- [试验计划](./exec-plans/active/2026-12-08-tang-strategy-release-snapshot-trial-plan.md)：先验证草稿附件往返和本地构建，再决定生产切换。

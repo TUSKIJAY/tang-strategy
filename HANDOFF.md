@@ -5,16 +5,17 @@ This file is the latest resume point only. History belongs in `PROGRESS.md`, and
 ## Current Snapshot
 
 <!-- operating-modes-state:start -->
-- Current plan: `none`
-- Lifecycle status: `None`
-- Current phase: `none`
-- Phase state: `none`
-- Next gate: `none`
+- Current plan: `2026-12-08-tang-strategy-release-snapshot-trial-plan`
+- Lifecycle status: `Active`
+- Current phase: `phase-1`
+- Phase state: `complete`
+- Next gate: `implementation-review`
 <!-- operating-modes-state:end -->
 
-- Last updated: 2026-10-07
-- Branch: `main`, tracking `origin/main`; the OpenClaw publisher advances `origin/main` and Pages with one DB-only commit per trading day. Unrelated untracked `output/` evidence is preserved.
-- No active exec plan. The EOD Pending Activation Hotfix is [Completed](./docs/exec-plans/completed/2026-08-16-tang-strategy-eod-pending-activation-hotfix-plan.md): the preserved 2026-08-14 Friday transaction is finalized, its three Discord IDs are exact-readback verified with no duplicates, the circuit is closed, the fixed cron is enabled with its original declaration, and the tracked DB hash is unchanged.
+- Last updated: 2026-12-08
+- Branch: `codex/tang-release-snapshot-trial`, isolated from remote baseline `7521714`.
+- Ready: [Releases 数据库快照试验](./docs/exec-plans/active/2026-12-08-tang-strategy-release-snapshot-trial-plan.md) 的真实草稿往返、本地静态构建和哈希校验通过，等待独立实施评审。
+- Production: 12 月 7 日事务仍停在本地提交 `42d078e`，circuit open；没有执行生产切换或补发。
 
 ## Open Threads
 
@@ -34,5 +35,5 @@ This file is the latest resume point only. History belongs in `PROGRESS.md`, and
 
 1. Re-run startup Git status. Untracked `output/` trees are preserved only while their plan is open; closed plans' runs are deleted per `docs/operating-modes.md` §8.
 2. Read `AGENTS.md`, `INSTRUCTIONS.md`, `PROGRESS.md`, and this file.
-3. No exec plan is active; require normal proposal/review/activation gates before new Coding Mode work.
+3. Continue the active Releases trial through implementation review; production cutover requires a separate explicit instruction.
 4. Treat the completed 2026-08-14 publisher transaction and its Discord IDs as immutable recovery evidence; do not resend it.

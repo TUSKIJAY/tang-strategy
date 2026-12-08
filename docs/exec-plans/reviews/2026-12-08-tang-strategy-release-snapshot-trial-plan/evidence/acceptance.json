@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "trial": "release-snapshot-roundtrip",
+  "recorded_at": "2026-12-08T02:25:38.893300+00:00",
+  "status": "passed",
+  "production_migrated": false,
+  "production_run_recovered": false,
+  "snapshot": {
+    "archive_bytes": 33990441,
+    "archive_sha256": "e92730ab52afe06178eabcd5d12a25b018a76f8e65b1525eba6747062df68c94",
+    "asset_name": "tang-strategy-fbc4e1ed518ddd59c5c4794a45c676009c7fc374ca54f488d8f29b727e18dd6a.db.gz",
+    "compression": "gzip",
+    "db_bytes": 104914944,
+    "db_sha256": "fbc4e1ed518ddd59c5c4794a45c676009c7fc374ca54f488d8f29b727e18dd6a",
+    "release_tag": "db-trial-2026-12-07-fbc4e1ed518ddd59c5c4794a45c676009c7fc374ca54f488d8f29b727e18dd6a",
+    "repository": "TUSKIJAY/tang-strategy",
+    "schema_version": 1,
+    "source_commit_sha": "42d078ea18ce99560562157ddf047c66bb89259a",
+    "trade_date": "2026-12-07"
+  },
+  "release": {
+    "id": 473148830,
+    "html_url": "https://github.com/TUSKIJAY/tang-strategy/releases/tag/untagged-c696585b1b662c4c3493",
+    "tag_name": "db-trial-2026-12-07-fbc4e1ed518ddd59c5c4794a45c676009c7fc374ca54f488d8f29b727e18dd6a",
+    "target_commitish": "7521714c7351114d196f0172ed42f12b3adb1e55",
+    "draft": true,
+    "prerelease": true,
+    "repository": "TUSKIJAY/tang-strategy",
+    "db_source_commit": "42d078ea18ce99560562157ddf047c66bb89259a",
+    "assets": [
+      {
+        "id": 848346423,
+        "name": "snapshot.json",
+        "size": 624,
+        "state": "uploaded",
+        "digest": "sha256:4debbffae5a760f254e4865c8e36e400ccd3bb219c6932137360106abe0542fb",
+        "url": "https://api.github.com/repos/TUSKIJAY/tang-strategy/releases/assets/848346423",
+        "browser_download_url": "https://github.com/TUSKIJAY/tang-strategy/releases/download/untagged-c696585b1b662c4c3493/snapshot.json"
+      },
+      {
+        "id": 848346424,
+        "name": "tang-strategy-fbc4e1ed518ddd59c5c4794a45c676009c7fc374ca54f488d8f29b727e18dd6a.db.gz",
+        "size": 33990441,
+        "state": "uploaded",
+        "digest": "sha256:e92730ab52afe06178eabcd5d12a25b018a76f8e65b1525eba6747062df68c94",
+        "url": "https://api.github.com/repos/TUSKIJAY/tang-strategy/releases/assets/848346424",
+        "browser_download_url": "https://github.com/TUSKIJAY/tang-strategy/releases/download/untagged-c696585b1b662c4c3493/tang-strategy-fbc4e1ed518ddd59c5c4794a45c676009c7fc374ca54f488d8f29b727e18dd6a.db.gz"
+      }
+    ]
+  },
+  "release_draft_rechecked": true,
+  "download": {
+    "authentication": "existing local GitHub CLI identity",
+    "manifest_byte_identical_to_trusted_local": true,
+    "archive_sha256": "e92730ab52afe06178eabcd5d12a25b018a76f8e65b1525eba6747062df68c94",
+    "actions_identity_verified": false,
+    "anonymous_download_verified": false
+  },
+  "restore": {
+    "db_sha256": "fbc4e1ed518ddd59c5c4794a45c676009c7fc374ca54f488d8f29b727e18dd6a",
+    "db_bytes": 104914944,
+    "integrity": "ok",
+    "foreign_key_violations": 0,
+    "market_days": {
+      "QQQ": 145,
+      "SPY": 145
+    }
+  },
+  "static_export": {
+    "market_day_entries": 250,
+    "strategies": 9,
+    "limit_unit": "market-day entries, not trading dates",
+    "exit_code": 0
+  },
+  "static_build": {
+    "command": "VITE_STATIC_REVIEWS=true npm --prefix frontend run build:static-reviews",
+    "node": "22.22.3 (current nvm default)",
+    "exit_code": 0,
+    "browser_visual_acceptance_performed": false
+  },
+  "runtime_checks": [
+    {
+      "ticker": "QQQ",
+      "trade_date": "2026-07-17",
+      "strategy": "tang-v4-4-slope-4-4",
+      "bars_1m": 960,
+      "bars_5m": 192,
+      "static_matches_runtime_counts": true
+    },
+    {
+      "ticker": "SPY",
+      "trade_date": "2026-07-17",
+      "strategy": "tang-v4-4-slope-4-4",
+      "bars_1m": 868,
+      "bars_5m": 192,
+      "static_matches_runtime_counts": true
+    },
+    {
+      "ticker": "QQQ",
+      "trade_date": "2026-12-07",
+      "strategy": "tang-v4-4-slope-4-4",
+      "bars_1m": 944,
+      "bars_5m": 192,
+      "static_matches_runtime_counts": true
+    },
+    {
+      "ticker": "SPY",
+      "trade_date": "2026-12-07",
+      "strategy": "tang-v4-4-slope-4-4",
+      "bars_1m": 851,
+      "bars_5m": 191,
+      "static_matches_runtime_counts": true
+    }
+  ],
+  "tests": {
+    "snapshot_tests": 12,
+    "governance_tests": 14,
+    "frontend_tests": 77,
+    "all_passed": true
+  },
+  "production_preservation": {
+    "files_sha256_before_and_after": {
+      "/Users/neowang/Automation/tang-strategy-publisher/data/sqlite/tang_strategy_live_extended.db": "fbc4e1ed518ddd59c5c4794a45c676009c7fc374ca54f488d8f29b727e18dd6a",
+      "/Users/neowang/.openclaw/state/tang-publisher/circuit.json": "ad8fef4a87fc826239e19dfa3c879f7cca905dd8191652eeb634811593138617",
+      "/Users/neowang/.openclaw/state/tang-publisher/cursor.json": "0f1f04f9e08b903df2ce2755c77b958567a3d4b1c575eea17dc204d6b1d3c101",
+      "/Users/neowang/.openclaw/state/tang-publisher/transactions/2026-12-07/production-dfc404a9ba8247708c74782833b7d339-1/manifest.json": "3cd437e8d16babc94b1532a7f55376c30b155844cc18ec0512cc62e26edfda19",
+      "/Users/neowang/.openclaw/workspaces/tang-publisher/config/deployment.json": "a37759bfad433fc2c7e5af8f1ec3a4aa1992894f19b0f45a25caf3743596dbd1"
+    },
+    "publisher_head": "42d078ea18ce99560562157ddf047c66bb89259a",
+    "publisher_worktree_clean": true,
+    "circuit_state": "open"
+  },
+  "cleanup": {
+    "scratch_files_removed": true,
+    "draft_release_retained": true,
+    "removed_paths": [
+      "output/release-snapshot-trial",
+      "frontend/public/reviews",
+      "frontend/dist"
+    ]
+  },
+  "limitations": [
+    "Draft download used the local authenticated identity, not Actions or anonymous access.",
+    "Only a bounded feasibility trial was completed; the daily publisher and production Pages input remain unchanged."
+  ]
+}

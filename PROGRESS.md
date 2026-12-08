@@ -3,14 +3,16 @@
 ## Current Status
 
 <!-- operating-modes-state:start -->
-- Current plan: `none`
-- Lifecycle status: `None`
-- Current phase: `none`
-- Phase state: `none`
-- Next gate: `none`
+- Current plan: `2026-12-08-tang-strategy-release-snapshot-trial-plan`
+- Lifecycle status: `Active`
+- Current phase: `phase-1`
+- Phase state: `complete`
+- Next gate: `implementation-review`
 <!-- operating-modes-state:end -->
 
 Maintenance rule: when a plan closes, its per-step lifecycle entries move to `docs/progress-archive/` and only the final disposition summary stays here; when this file exceeds 10 body entries, archive the oldest closed entries before appending. Rules and index: [`docs/progress-archive/index.md`](./docs/progress-archive/index.md).
+
+2026-12-08: [Releases 数据库快照试验](./docs/exec-plans/active/2026-12-08-tang-strategy-release-snapshot-trial-plan.md) 已完成草稿真实往返与本地构建，等待独立实施评审。100.055 MiB DB 压缩为 32.42 MiB，下载恢复后字节一致；完整快照保留双标的各 145 个交易日。生产未迁移，12 月 7 日失败事务仍保留。Next gate: `implementation-review`。
 
 2026-08-16: Tang Strategy EOD Pending Activation Hotfix is **Completed**. The scanner now finalizes only provably complete session-end setups, counts only valid activation probes, preserves incomplete MA10/OHLC inputs as pending, and renders QQQ 2026-08-14 15:59 truthfully as `expired/session_end/0-of-8`; normalized actual-payload comparison left SPY and every prior annotation unchanged. Tang renderer `f937c03` is live through Pages workflow `31953999440`. Runner `a291432` plus config-only authority commit `711af5b` binds the pre-delivery renderer receipt and explicit weekend recovery of the single Friday transaction without changing fixed-cron current-session semantics. Transaction `production-d4f7bd7fb26e4960b1a5b5f00e242093-1` is finalized; Discord exact IDs are summary `1538563874859515986`, SPY `1538563893096611922`, QQQ `1538563912059064354`, with no duplicates in repeated latest-20 reconciliation. Circuit closed, tracked SQLite SHA-256 unchanged at `94baf971...b992b69`. Independent final implementation review `implementation-review-003: accept/high`; next gate `closed`.
 
