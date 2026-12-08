@@ -51,4 +51,4 @@ Items 3-5 are direction only. Their implementation requires an independently rev
 
 ## Releases 数据库快照试验
 
-- [试验计划](./exec-plans/active/2026-12-08-tang-strategy-release-snapshot-trial-plan.md)：先验证草稿附件往返和本地构建，再决定生产切换。
+- [试验计划](./exec-plans/completed/2026-12-08-tang-strategy-release-snapshot-trial-plan.md)：草稿附件往返和本地构建已通过；生产切换尚未执行。

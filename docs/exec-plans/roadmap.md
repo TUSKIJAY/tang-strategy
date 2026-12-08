@@ -55,4 +55,4 @@ None.
 - [Tang Strategy Durable Checkpoint And Scoped Local Commit Governance](./completed/2026-07-20-tang-strategy-durable-checkpoint-and-scoped-auto-commit-governance-plan.md) — Completed; canonical details: [completed index](./completed/index.md)
 - [Tang Strategy Terminal UI Fusion And Trader Registry](./completed/2026-07-20-tang-strategy-terminal-ui-fusion-and-trader-registry-plan.md) — Completed; canonical details: [completed index](./completed/index.md)
 
-- [Releases 数据库快照试验](./active/2026-12-08-tang-strategy-release-snapshot-trial-plan.md) — Active；草稿附件真实往返与本地构建，next gate implementation-review。
+- [Releases 数据库快照试验](./completed/2026-12-08-tang-strategy-release-snapshot-trial-plan.md) — Completed（仅试验）；草稿附件真实往返与本地构建通过，生产切换另行授权。

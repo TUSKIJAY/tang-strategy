@@ -1,6 +1,6 @@
 # Release 快照试验方案独立评审
 
-- Review target: `docs/exec-plans/active/2026-12-08-tang-strategy-release-snapshot-trial-plan.md`
+- Review target: `docs/exec-plans/completed/2026-12-08-tang-strategy-release-snapshot-trial-plan.md`
 - Review target revision: `v1-proposed-2026-12-08`
 - Review type: design
 - Reviewer ID: `/root/review_release_trial`
