@@ -11,10 +11,10 @@
 - Current phase: phase-1
 - Phase state: in-progress
 - Phase entry gate: design-approved
-- Next gate: implementation-review
-- Implementation review: none
+- Next gate: production-acceptance
+- Implementation review: implementation-review-001.md@accept
 - Final disposition: none
-- Verified implementation commit: none
+- Verified implementation commit: e330927ba94937d080051465ec8bcb971a029864
 - Lifecycle reconciliation commit: none
 
 ## Outcome and authority

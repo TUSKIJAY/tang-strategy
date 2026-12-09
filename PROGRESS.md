@@ -7,7 +7,7 @@
 - Lifecycle status: `Active`
 - Current phase: `phase-1`
 - Phase state: `in-progress`
-- Next gate: `implementation-review`
+- Next gate: `production-acceptance`
 <!-- operating-modes-state:end -->
 
 2026-12-08: [Releases 正式接入与补发](./docs/exec-plans/active/2026-12-08-tang-strategy-release-snapshot-production-plan.md) **Active**；设计 v2 approve/high，实现及独立评审通过，正式快照已回验；正在执行 A/B 部署和生产补发。
