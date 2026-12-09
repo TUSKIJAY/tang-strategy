@@ -59,4 +59,4 @@ None.
 
 - [Releases 正式接入与 12 月 7 日补发](./active/2026-12-08-tang-strategy-release-snapshot-production-plan.md) — Active, implementation-review.
 
-- [MCP Session Window Recovery](./proposed/2026-12-09-tang-strategy-mcp-session-window-recovery-plan.md) — Proposed; restores the declared historical session window for the authorized December 8 recovery.
+- [MCP Session Window Recovery](./active/2026-12-09-tang-strategy-mcp-session-window-recovery-plan.md) — Active; restores the declared historical session window for the authorized December 8 recovery.

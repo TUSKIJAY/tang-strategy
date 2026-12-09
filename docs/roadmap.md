@@ -53,4 +53,4 @@ Items 3-5 are direction only. Their implementation requires an independently rev
 
 - [试验计划](./exec-plans/completed/2026-12-08-tang-strategy-release-snapshot-trial-plan.md)：草稿附件往返和本地构建已通过；生产切换尚未执行。
 
-- [MCP Session Window Recovery](./exec-plans/proposed/2026-12-09-tang-strategy-mcp-session-window-recovery-plan.md) — Proposed; restores the declared historical session window for the authorized December 8 recovery.
+- [MCP Session Window Recovery](./exec-plans/active/2026-12-09-tang-strategy-mcp-session-window-recovery-plan.md) — Active; restores the declared historical session window for the authorized December 8 recovery.

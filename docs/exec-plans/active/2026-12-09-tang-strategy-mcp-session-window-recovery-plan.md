@@ -1,17 +1,17 @@
 # MCP Session Window Recovery
 
 - Lifecycle schema: `operating-modes-v1`
-- Status: Proposed
+- Status: Active
 - Plan slug: `2026-12-09-tang-strategy-mcp-session-window-recovery-plan`
 - Revision: `v1-proposed-2026-12-09`
-- Design reviews: none
-- Latest design verdict: none
-- Review independence: none
-- Activation evidence: none
-- Current phase: none
-- Phase state: none
-- Phase entry gate: none
-- Next gate: design-review
+- Design reviews: review-001.md
+- Latest design verdict: approve
+- Review independence: attested
+- Activation evidence: user-instruction:2026-12-09-repair-and-republish
+- Current phase: phase-1
+- Phase state: in-progress
+- Phase entry gate: design-approved
+- Next gate: implementation-review
 - Implementation review: none
 - Final disposition: none
 - Verified implementation commit: none
@@ -29,7 +29,8 @@ and execution. Preserve unrelated development work and all existing gates.
 ## Observed blocker
 
 Git and Discord transport recovery is deployed in the runner. The production
-TradingView readiness check now fails on TLS transport. A separate 30-second
+TradingView readiness passed on its third probe, but actual pair fetching then
+failed on TLS transport and the transaction rolled back. A separate 30-second
 probe also failed with TLS EOF; direct access failed hostname verification.
 Do not disable TLS verification or change global proxy settings.
 
