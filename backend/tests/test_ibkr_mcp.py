@@ -178,6 +178,66 @@ class McpPackageTests(unittest.TestCase):
                 accept_package(self.root, "a" * 64, self.target, self.root, db, self.root / "seeds")
             load.assert_not_called()
 
+    def add_outside_window_rows(self):
+        day = datetime.fromisoformat(self.target).replace(tzinfo=ET)
+        for raw in self.data.values():
+            data = raw["structuredContent"]
+            seconds = data["chart_step"]
+            instants = [day - timedelta(minutes=5), day + timedelta(hours=4, seconds=-seconds),
+                        day + timedelta(hours=20), day + timedelta(days=1, hours=4)]
+            for key in ("time", "open", "high", "low", "close", "volume"):
+                values = [instant.astimezone(timezone.utc).isoformat() for instant in instants] if key == "time" else [900] * 4
+                data[key] = values[:2] + data[key] + values[2:]
+
+    def test_extra_session_rows_are_counted_without_changing_raw_or_window(self):
+        self.add_outside_window_rows()
+        sha = self.save()
+        before = {path.name: path.read_bytes() for path in self.root.iterdir()}
+        package = load_package(self.root, sha, self.target)
+        self.assertEqual(package["excluded"], {f"{symbol}_{step}": 4 for symbol in ("SPY", "QQQ") for step in ("ONE_MIN", "FIVE_MINS")})
+        for symbol in ("SPY", "QQQ"):
+            payload = build_payload(symbol, package)
+            self.assertEqual((len(payload["bars_1m"]), len(payload["bars_5m"])), (960, 192))
+            self.assertEqual(payload["bars_1m"][0]["t"], "04:00")
+            self.assertEqual(payload["bars_1m"][-1]["t"], "19:59")
+            self.assertEqual(payload["bars_5m"][-1]["t"], "19:55")
+            self.assertEqual(payload["meta"]["ibkr_mcp"]["diagnostics"]["excluded_response_rows"], {"ONE_MIN": 4, "FIVE_MINS": 4})
+            self.assertEqual(payload["meta"]["quality"]["rth_1m_bars"], 390)
+            self.assertEqual(payload["meta"]["quality"]["rth_5m_bars"], 78)
+            self.assertLess(max(row["H"] for row in payload["bars_1m"]), 200)
+        self.assertEqual(before, {path.name: path.read_bytes() for path in self.root.iterdir()})
+
+    def test_excluded_rows_still_require_valid_values_order_and_time(self):
+        self.add_outside_window_rows()
+        baseline = copy.deepcopy(self.data)
+        for kind in ("negative_volume", "bool", "nan", "envelope", "duplicate", "reverse", "unaligned", "naive"):
+            with self.subTest(kind=kind):
+                self.data = copy.deepcopy(baseline)
+                data = self.data["SPY_ONE_MIN.json"]["structuredContent"]
+                if kind == "negative_volume": data["volume"][0] = -1
+                if kind == "bool": data["open"][0] = True
+                if kind == "nan": data["open"][0] = float("nan")
+                if kind == "envelope": data["high"][0] = 1
+                if kind == "duplicate": data["time"][1] = data["time"][0]
+                if kind == "reverse": data["time"][0], data["time"][1] = data["time"][1], data["time"][0]
+                if kind == "unaligned": data["time"][0] = (datetime.fromisoformat(data["time"][0]) + timedelta(seconds=1)).isoformat()
+                if kind == "naive": data["time"][0] = datetime.fromisoformat(data["time"][0]).replace(tzinfo=None).isoformat()
+                with self.assertRaises(ValueError): self.load()
+
+    def test_extra_hours_cannot_fill_rth_gap_or_hide_native_price_mismatch(self):
+        self.add_outside_window_rows()
+        baseline = copy.deepcopy(self.data)
+        for kind in ("rth_gap", "native_mismatch"):
+            with self.subTest(kind=kind):
+                self.data = copy.deepcopy(baseline)
+                if kind == "rth_gap":
+                    data = self.data["SPY_ONE_MIN.json"]["structuredContent"]
+                    for key in ("time", "open", "high", "low", "close", "volume"): data[key].pop(402)
+                else:
+                    self.data["SPY_FIVE_MINS.json"]["structuredContent"]["high"][82] += 1
+                with self.assertRaisesRegex(ValueError, "RTH completeness|unexplained"):
+                    self.load()
+
 
 if __name__ == "__main__":
     unittest.main()

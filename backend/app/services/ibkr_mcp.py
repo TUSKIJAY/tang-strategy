@@ -106,7 +106,10 @@ def _rows(data: dict[str, Any], seconds: int, target: str) -> tuple[list[dict], 
             excluded += 1
             continue
         if not time(4) <= local.time().replace(tzinfo=None) < time(20):
-            raise ValueError("target row outside requested extended window")
+            # The source may include overnight trading. Preserve its raw rows,
+            # but select only this publisher's declared extended session.
+            excluded += 1
+            continue
         result.append({"ts": local.isoformat(), "t": local.strftime("%H:%M"), "O": op, "H": hi, "L": lo, "C": cl, "V": volume})
     return result, excluded
 
@@ -220,7 +223,8 @@ def load_package(root: Path, manifest_sha256: str, target: str, *, now: datetime
     quality = {}
     for symbol in SYMBOLS:
         m, f = normalized[(symbol, "ONE_MIN")], normalized[(symbol, "FIVE_MINS")]
-        quality[symbol] = {**_compare(m, f), "zero_volume_minutes": [r["t"] for r in m if r["V"] == 0], "first": m[0]["ts"], "last": m[-1]["ts"]}
+        quality[symbol] = {**_compare(m, f), "zero_volume_minutes": [r["t"] for r in m if r["V"] == 0], "first": m[0]["ts"], "last": m[-1]["ts"],
+                           "excluded_response_rows": {step: excluded[f"{symbol}_{step}"] for step in STEPS}}
     if _safe_file(root, "manifest.json") != manifest_bytes or any(_safe_file(root, name) != blob for name, blob in files.items()):
         raise ValueError("package changed during validation")
     return {"manifest_sha256": manifest_sha256, "trade_date": target, "rows": normalized, "quality": quality, "excluded": excluded, "files": files, "contracts": selected, "open": op, "close": cl}
