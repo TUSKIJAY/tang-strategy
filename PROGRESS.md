@@ -3,11 +3,11 @@
 ## Current Status
 
 <!-- operating-modes-state:start -->
-- Current plan: `2026-12-08-tang-strategy-release-snapshot-production-plan`
-- Lifecycle status: `Active`
-- Current phase: `phase-1`
-- Phase state: `in-progress`
-- Next gate: `production-acceptance`
+- Current plan: `2026-12-09-tang-strategy-mcp-session-window-recovery-plan`
+- Lifecycle status: `Proposed`
+- Current phase: `none`
+- Phase state: `none`
+- Next gate: `design-review`
 <!-- operating-modes-state:end -->
 
 2026-12-08: [Releases 正式接入与补发](./docs/exec-plans/active/2026-12-08-tang-strategy-release-snapshot-production-plan.md) **Active**；设计 v2 approve/high，实现及独立评审通过，正式快照已回验；正在执行 A/B 部署和生产补发。

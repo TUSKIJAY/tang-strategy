@@ -5,17 +5,18 @@ This file is the latest resume point only. History belongs in `PROGRESS.md`, and
 ## Current Snapshot
 
 <!-- operating-modes-state:start -->
-- Current plan: `2026-12-08-tang-strategy-release-snapshot-production-plan`
-- Lifecycle status: `Active`
-- Current phase: `phase-1`
-- Phase state: `in-progress`
-- Next gate: `production-acceptance`
+- Current plan: `2026-12-09-tang-strategy-mcp-session-window-recovery-plan`
+- Lifecycle status: `Proposed`
+- Current phase: `none`
+- Phase state: `none`
+- Next gate: `design-review`
 <!-- operating-modes-state:end -->
 
-- Last updated: 2026-12-08
-- Branch: `codex/tang-release-snapshot-production`, isolated from remote baseline `7521714`.
-- Ready: 正式迁移方案 v2 已获独立设计 approve/high，用户已授权接入与补发；实现及故障测试、独立实施评审 accept/high 已通过；正式快照已回验，下一步为 A/B 部署和补发。
-- Production: 12 月 7 日事务仍停在本地提交 `42d078e`，circuit open；原文和 DB 已备份，cron 暂停；正在执行生产切换和补发。
+- Last updated: 2026-12-09
+- Branch: `fix/mcp-session-window`, isolated from published data commit `b687cd6`.
+- Ready: [MCP session-window recovery](./docs/exec-plans/proposed/2026-12-09-tang-strategy-mcp-session-window-recovery-plan.md) awaits independent design review; the user has authorized repair and republication.
+- Production: the runner transport repair is deployed. The December 8 TV recovery passed readiness but then failed pair fetching on TLS timeout and stopped. Verify rollback, lease and Pages idle before deployment.
+- Next: verify and review the bounded fallback parser repair; only deploy if the publication still needs it, then complete the existing publication gates before failure-alert cleanup.
 
 ## Open Threads
 

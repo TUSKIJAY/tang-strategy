@@ -58,3 +58,5 @@ None.
 - [Releases 数据库快照试验](./completed/2026-12-08-tang-strategy-release-snapshot-trial-plan.md) — Completed（仅试验）；草稿附件真实往返与本地构建通过，生产切换另行授权。
 
 - [Releases 正式接入与 12 月 7 日补发](./active/2026-12-08-tang-strategy-release-snapshot-production-plan.md) — Active, implementation-review.
+
+- [MCP Session Window Recovery](./proposed/2026-12-09-tang-strategy-mcp-session-window-recovery-plan.md) — Proposed; restores the declared historical session window for the authorized December 8 recovery.
