@@ -1,15 +1,15 @@
 {
-  "archive_bytes": 36783443,
-  "archive_sha256": "c9ae58d2bed922ea1466547c7f0b969d5ae5debee90492419679ee50f5d73a74",
-  "asset_id": 934035214,
-  "asset_name": "tang-strategy-d1c9a12abaccb0db10d66dade60e78e7629ee3aa91e24a77bad5645967fc5f63.db.gz",
-  "base_commit_sha": "283f20ff091199e80b0c37980b29e5928968283f",
+  "archive_bytes": 36954675,
+  "archive_sha256": "0a7dd36d72057fb495bd772b9bf6749feb0c769c02be8f353a5a9f56a6f119a5",
+  "asset_id": 937806198,
+  "asset_name": "tang-strategy-79ae9aa2cbcb6cbd84980626f099d2fba5523b8c012dbc26fa66b8c3b630b5e9.db.gz",
+  "base_commit_sha": "d81d23bc4e5b82935279be6a518a2c1c4e75d68a",
   "compression": "gzip",
-  "db_bytes": 113414144,
-  "db_sha256": "d1c9a12abaccb0db10d66dade60e78e7629ee3aa91e24a77bad5645967fc5f63",
-  "release_id": 496002385,
-  "release_tag": "db-snapshot-d1c9a12abaccb0db10d66dade60e78e7629ee3aa91e24a77bad5645967fc5f63",
+  "db_bytes": 113979392,
+  "db_sha256": "79ae9aa2cbcb6cbd84980626f099d2fba5523b8c012dbc26fa66b8c3b630b5e9",
+  "release_id": 496803815,
+  "release_tag": "db-snapshot-79ae9aa2cbcb6cbd84980626f099d2fba5523b8c012dbc26fa66b8c3b630b5e9",
   "repository": "TUSKIJAY/tang-strategy",
   "schema_version": 2,
-  "trade_date": "2026-12-23"
+  "trade_date": "2026-12-24"
 }
